@@ -19,8 +19,8 @@ Welcome to the repository for my personal portfolio website! This is where I sho
 
 ### Prerequisites
 
-- Node.js (v14+)
-- npm or yarn
+- Node.js (v20+)
+- npm
 
 ### Installation
 
@@ -39,17 +39,13 @@ Welcome to the repository for my personal portfolio website! This is where I sho
 3. Install dependencies:
 
     ```bash
-    npm install
-    # or
-    yarn install
+    npm ci
     ```
 
 4. Run the development server:
 
     ```bash
     npm run dev
-    # or
-    yarn dev
     ```
 
 5. Open [http://localhost:3000](http://localhost:3000) in your browser to see the magic!

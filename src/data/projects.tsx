@@ -30,6 +30,10 @@ import {
   SiGnubash,
   SiFlutter,
   SiFastapi,
+  SiTypescript,
+  SiNestjs,
+  SiRedis,
+  SiPytest,
 } from "react-icons/si";
 import { TbBrandFramerMotion } from "react-icons/tb";
 const BASE_PATH = "/assets/projects-screenshots";
@@ -37,7 +41,7 @@ const BASE_PATH = "/assets/projects-screenshots";
 const ProjectsLinks = ({ live, repo }: { live: string; repo?: string }) => {
   return (
     <div className="flex flex-col md:flex-row items-center justify-start gap-3 my-3 mb-8">
-      <Link
+      {live && <Link
         className="font-mono underline flex gap-2"
         rel="noopener"
         target="_new"
@@ -47,7 +51,7 @@ const ProjectsLinks = ({ live, repo }: { live: string; repo?: string }) => {
           Visit Website
           <ArrowUpRight className="ml-3 w-5 h-5" />
         </Button>
-      </Link>
+      </Link>}
       {repo && (
         <Link
           className="font-mono underline flex gap-2"
@@ -72,6 +76,11 @@ export type Skill = {
   icon: ReactNode;
 };
 const PROJECT_SKILLS = {
+  typescript: { title: "TypeScript", bg: "black", fg: "white", icon: <SiTypescript /> },
+  nestjs: { title: "NestJS", bg: "black", fg: "white", icon: <SiNestjs /> },
+  redis: { title: "Redis", bg: "black", fg: "white", icon: <SiRedis /> },
+  pytest: { title: "pytest", bg: "black", fg: "white", icon: <SiPytest /> },
+
   node: {
     title: "Node.js",
     bg: "black",
@@ -230,63 +239,115 @@ export type Project = {
 };
 const projects: Project[] = [
   {
-    id: "meDDI",
-    category: "Mobile Application",
-    title: "meDDI",
-    src: "/assets/projects-screenshots/meDDI/landing.png",
-    screenshots: ["landing.png"],
+    id: "meddixa",
+    category: "Healthcare AI · Anthrove",
+    title: "Meddixa",
+    src: "/assets/projects-screenshots/meddixa-card.svg",
+    screenshots: [],
     skills: {
-      frontend: [
-        PROJECT_SKILLS.flutter,
-      ],
-      backend: [
-        PROJECT_SKILLS.fastapi,
-      ],
+      frontend: [PROJECT_SKILLS.react, PROJECT_SKILLS.flutter],
+      backend: [PROJECT_SKILLS.python, PROJECT_SKILLS.fastapi, PROJECT_SKILLS.postgres, PROJECT_SKILLS.docker, PROJECT_SKILLS.AWS],
     },
-    live: "https://zaidmohsin457.github.io/meDDI_web/",
-    github: "https://github.com/ZaidMohsin457/meDDI",
+    live: "https://meddixa.anthrove.com/",
     get content() {
       return (
         <div>
-          <TypographyP className="font-mono text-2xl text-center">
-            meDDI:Medication Safety System
-          </TypographyP>
-          <TypographyP className="font-mono ">
-            meDDI: Medication Safety System
-          </TypographyP>
-          <ProjectsLinks live={this.live} repo={this.github} />
-          <TypographyH3 className="my-4 mt-8">Project Overview </TypographyH3>
-          <p className="font-mono mb-2">
-            Advanced AI-powered system using Vision-Language Models to recognize handwritten prescriptions and detect drug-drug interactions, ensuring patient safety in Pakistan's healthcare system.         
-          </p>
-          <TypographyH3 className="my-4 mt-8">Technical Highlights </TypographyH3>
-          <ul className="list-disc ml-6">
-            <li className="font-mono">
-              <strong>Vision-Language Model Integration:</strong> Leveraged advanced VLMs to accurately interpret handwritten prescriptions, overcoming challenges posed by diverse handwriting styles.
-            </li>
-            <li className="font-mono">
-              <strong>Drug-Drug Interaction Detection:</strong> Implemented a robust backend system that cross-references prescribed medications against a comprehensive database to identify potential harmful interactions.
-            </li>
-            <li className="font-mono">
-              <strong>User-Friendly Mobile Interface:</strong> Developed an intuitive Flutter-based mobile application for seamless prescription scanning and instant feedback on medication safety.
-            </li>
-            <li className="font-mono">
-              <strong>Healthcare Impact:</strong> Aimed at reducing medication errors in Pakistan by providing pharmacists and healthcare providers with a reliable tool for prescription verification.
-            </li>
+          <TypographyH3 className="my-4">AI prescription analytics and medication safety</TypographyH3>
+          <p className="mb-4">As CTO and co-founder of Anthrove, I lead the AI and backend architecture for Meddixa, a platform designed to assist pharmacists and hospital teams in reviewing prescriptions for potential drug–drug interactions.</p>
+          <ProjectsLinks live={this.live} />
+          <TypographyH3 className="my-4">Technical highlights</TypographyH3>
+          <ul className="list-disc ml-6 space-y-2">
+            <li>Vision-language model OCR extracts medicine information from handwritten prescriptions into structured PostgreSQL storage.</li>
+            <li>FastAPI and LangChain RAG workflows support interaction detection and professional review.</li>
+            <li>Optimized AI inference with vLLM and INT8 quantization; deployed services using Docker and Nginx.</li>
+            <li>Grew from a GIKI final-year project to a startup selected for NIC Islamabad Cohort 5.</li>
           </ul>
-          <div className="mt-8">
-            <TypographyH3 className="my-4">Conclusion</TypographyH3>
-            <p className="font-mono">
-              meDDI represents a significant advancement in healthcare technology, utilizing AI to enhance medication safety. By addressing the critical issue of drug-drug interactions through innovative prescription analysis, this project has the potential to save lives and improve patient outcomes in Pakistan.
-            </p>
-          </div>
+        </div>
+      );
+    },
+  },
+  {
+    id: "shipnest",
+    category: "Production SaaS · 99 Technologies",
+    title: "ShipNest",
+    src: "/assets/projects-screenshots/shipnest-card.svg",
+    screenshots: [],
+    skills: {
+      frontend: [PROJECT_SKILLS.react, PROJECT_SKILLS.typescript],
+      backend: [PROJECT_SKILLS.nestjs, PROJECT_SKILLS.postgres, PROJECT_SKILLS.docker],
+    },
+    live: "https://www.99technologies.com/products/shipnest/",
+    get content() {
+      return (
+        <div>
+          <TypographyH3 className="my-4">Multi-marketplace shipping platform</TypographyH3>
+          <p className="mb-4">My work at 99 Technologies includes shipping end-to-end features for ShipNest, a SaaS platform for synchronizing marketplace orders, comparing shipping rates and generating labels.</p>
+          <ProjectsLinks live={this.live} />
+          <TypographyH3 className="my-4">My contributions</TypographyH3>
+          <ul className="list-disc ml-6 space-y-2">
+            <li>Build backend services in NestJS and PostgreSQL and integrate them with the React interface.</li>
+            <li>Implemented in-app help and guided product tours across the frontend and backend.</li>
+            <li>Write unit tests with Jest and Vitest, cooperate on CI/CD, and incorporate client feedback into production features.</li>
+          </ul>
+        </div>
+      );
+    },
+  },
+  {
+    id: "echomate",
+    category: "Personalized AI Assistant",
+    title: "EchoMate",
+    src: "/assets/projects-screenshots/echomate-card.svg",
+    screenshots: [],
+    skills: {
+      frontend: [],
+      backend: [PROJECT_SKILLS.python, PROJECT_SKILLS.django, PROJECT_SKILLS.OpenAI],
+    },
+    live: "",
+    github: "https://github.com/ZaidMohsin457/EchoMate",
+    get content() {
+      return (
+        <div>
+          <TypographyH3 className="my-4">Personalized AI chat</TypographyH3>
+          <p className="mb-4">Built a Django REST-based conversational assistant with authenticated profiles, conversation history and search-powered travel, food and shopping assistants that share user preferences across conversations.</p>
+          <ProjectsLinks live={this.live} repo={this.github} />
+          <ul className="list-disc ml-6 space-y-2">
+            <li>JWT-backed user authentication and persistent conversation history.</li>
+            <li>Web search integration through SerpApi.</li>
+            <li>Personalization across multiple assistant categories.</li>
+          </ul>
+        </div>
+      );
+    },
+  },
+  {
+    id: "demopilot",
+    category: "Hackathon prototype · Voice AI",
+    title: "DemoPilot",
+    src: "/assets/projects-screenshots/demopilot-card.svg",
+    screenshots: [],
+    skills: {
+      frontend: [],
+      backend: [PROJECT_SKILLS.python, PROJECT_SKILLS.OpenAI],
+    },
+    live: "",
+    get content() {
+      return (
+        <div>
+          <TypographyH3 className="my-4">Voice-controlled product demos</TypographyH3>
+          <p className="mb-4">A team hackathon prototype that combined a Flask interface, browser automation, speech input and output, and LLM-powered Q&amp;A to support interactive software demonstrations.</p>
+          <ul className="list-disc ml-6 space-y-2">
+            <li>Integrated speech-to-text and text-to-speech for conversational interaction.</li>
+            <li>Connected modular automation agents with an LLM for on-the-fly questions and demo flows.</li>
+            <li>Built an extensible Flask-based web interface during a rapid prototyping challenge.</li>
+          </ul>
         </div>
       );
     },
   },
   {
     id: "Snake Game",
-    category: "Coding Platform",
+    category: "C++ / OOP",
     title: "Snake Game",
     src: "/assets/projects-screenshots/SnakeGame/landing.png",
     screenshots: ["landing.png"],
@@ -346,20 +407,19 @@ const projects: Project[] = [
   {
     id: "Client Management System",
     category: "Web Application",
-    title: "Client Management System",
+    title: "AI-Powered CRM & NLP Chatbot",
     src: "/assets/projects-screenshots/CRM/landing.png",
     screenshots: ["landing.png"], // Add your specific screenshots here
     skills: {
       frontend: [
-        PROJECT_SKILLS.html,
-        PROJECT_SKILLS.CSS,
-        PROJECT_SKILLS.js,
-        // PROJECT_SKILLS.Figma,
+        PROJECT_SKILLS.react,
+        PROJECT_SKILLS.flutter,
       ],
       backend: [
         PROJECT_SKILLS.python,
         PROJECT_SKILLS.django,
         PROJECT_SKILLS.postgres,
+        PROJECT_SKILLS.mongo,
       ],
     },
     // live: "https://your-live-link.com",
@@ -436,30 +496,30 @@ const projects: Project[] = [
           <ProjectsLinks live={this.live} repo={this.github} />
           <TypographyH3 className="my-4 mt-8">Project Overview </TypographyH3>
           <p className="font-mono mb-2">
-            This project addresses the challenge of navigating overwhelming online course options. By developing a machine learning system based on content-based filtering, the application evaluates user preferences and course attributes to deliver highly personalized suggestions[cite: 382, 383].
+            This project addresses the challenge of navigating overwhelming online course options. By developing a machine learning system based on content-based filtering, the application evaluates user preferences and course attributes to deliver highly personalized suggestions.
           </p>
           <TypographyH3 className="my-4 mt-8">Technical Highlights </TypographyH3>
           <ul className="list-disc ml-6">
             <li className="font-mono">
-              <strong>Random Forest Regressor:</strong> Utilized this ensemble learning method to predict specific course ratings for users based on historical data and preferences[cite: 404].
+              <strong>Random Forest Regressor:</strong> Utilized this ensemble learning method to predict specific course ratings for users based on historical data and preferences.
             </li>
             <li className="font-mono">
               <strong>Data Simulation Strategy:</strong> To bridge the gap in real-world user data, I simulated a dataset of 1,000 users with varying attributes (e.g., education level, preferred topics) to train a robust model.
             </li>
             <li className="font-mono">
-              <strong>Feature Engineering:</strong> Standardized course difficulties (Easy, Medium, Hard) and processed user attributes to create meaningful input features for the model[cite: 395].
+              <strong>Feature Engineering:</strong> Standardized course difficulties (Easy, Medium, Hard) and processed user attributes to create meaningful input features for the model.
             </li>
             <li className="font-mono">
               <strong>High Accuracy:</strong> The trained model achieved a Root Mean Squared Error (RMSE) of 0.258 and a Mean Squared Error (MSE) of 0.066.
             </li>
             <li className="font-mono">
-              <strong>Scalable Framework:</strong> Designed the recommendation logic to be versatile enough to extend to other resource types, such as articles, videos, and books[cite: 385].
+              <strong>Scalable Framework:</strong> Designed the recommendation logic to be versatile enough to extend to other resource types, such as articles, videos, and books.
             </li>
           </ul>
           <div className="mt-8">
             <TypographyH3 className="my-4">Conclusion</TypographyH3>
             <p className="font-mono">
-              This project successfully demonstrates the feasibility of using simulated user data to train effective recommendation systems. The model's ability to capture relationships between user attributes and course ratings highlights its potential for real-world EdTech applications[cite: 465, 466].
+              This project successfully demonstrates the feasibility of using simulated user data to train effective recommendation systems. The model's ability to capture relationships between user attributes and course ratings highlights its potential for real-world EdTech applications.
             </p>
           </div>
         </div>
@@ -472,7 +532,7 @@ const projects: Project[] = [
     category: "AI & Web Development",
     title: "AI-Powered Job Recommender",
     src: "/assets/projects-screenshots/JobRecommender/dashboard.png",
-    screenshots: ["dashboard.png", "analysis_report.png"],
+    screenshots: ["dashboard.png"],
     skills: {
       frontend: [
         PROJECT_SKILLS.html,
@@ -499,30 +559,30 @@ const projects: Project[] = [
           <ProjectsLinks live={this.live} repo={this.github} />
           <TypographyH3 className="my-4 mt-8">Project Overview </TypographyH3>
           <p className="font-mono mb-2">
-            The AI Powered Job Recommender is a sophisticated software system designed to bridge the gap between job seekers and employment opportunities. It leverages artificial intelligence and machine learning techniques to analyze user resumes, extract relevant skills, and match them with appropriate job listings[cite: 521, 522].
+            The AI Powered Job Recommender is a sophisticated software system designed to bridge the gap between job seekers and employment opportunities. It leverages artificial intelligence and machine learning techniques to analyze user resumes, extract relevant skills, and match them with appropriate job listings.
           </p>
           <TypographyH3 className="my-4 mt-8">Technical Highlights </TypographyH3>
           <ul className="list-disc ml-6">
             <li className="font-mono">
-              <strong>NLP-Driven Parsing:</strong> Utilizes the spaCy NLP model to extract unstructured text, skills, and qualifications from uploaded PDF and DOCX resumes[cite: 542, 575].
+              <strong>NLP-Driven Parsing:</strong> Utilizes the spaCy NLP model to extract unstructured text, skills, and qualifications from uploaded PDF and DOCX resumes.
             </li>
             <li className="font-mono">
-              <strong>Vector Space Matching:</strong> Implements TF-IDF and cosine similarity algorithms to mathematically calculate the "Match Score" between a resume and job descriptions[cite: 543, 586].
+              <strong>Vector Space Matching:</strong> Implements TF-IDF and cosine similarity algorithms to mathematically calculate the "Match Score" between a resume and job descriptions.
             </li>
             <li className="font-mono">
-              <strong>AI Analysis:</strong> Integrates the OpenAI API to provide detailed, actionable suggestions for resume improvements based on specific job requirements[cite: 545, 576].
+              <strong>AI Analysis:</strong> Integrates the OpenAI API to provide detailed, actionable suggestions for resume improvements based on specific job requirements.
             </li>
             <li className="font-mono">
               <strong>Live Job Feeds:</strong> Connects to the JSearch API to fetch real-time job listings that align with the user's extracted skill set.
             </li>
              <li className="font-mono">
-              <strong>Secure Architecture:</strong> Built on a robust Django backend with secure file handling and user authentication[cite: 532, 546].
+              <strong>Secure Architecture:</strong> Built on a robust Django backend with secure file handling and user authentication.
             </li>
           </ul>
           <div className="mt-8">
             <TypographyH3 className="my-4">Conclusion</TypographyH3>
             <p className="font-mono">
-              This system goes beyond simple keyword searching by offering a complete workflow: from parsing a resume to finding a job and optimizing the application. It streamlines the job search process and helps users increase their chances of landing desired positions[cite: 523, 527].
+              This system goes beyond simple keyword searching by offering a complete workflow: from parsing a resume to finding a job and optimizing the application. It streamlines the job search process and helps users increase their chances of landing desired positions.
             </p>
           </div>
         </div>
@@ -535,7 +595,7 @@ const projects: Project[] = [
     category: "DevOps & Cloud Engineering",
     title: "End-to-End DevOps Automation: Linux, Docker, Terraform & CI/CD",
     src: "/assets/projects-screenshots/DevOps/architecture.png",
-    screenshots: ["architecture.png", "terraform_apply.png", "cicd_pipeline.png"],
+    screenshots: ["architecture.png"],
     skills: {
       frontend: [], 
       backend: [
@@ -593,4 +653,6 @@ const projects: Project[] = [
     live: ""
   },
 ];
+const priority = ["meddixa", "shipnest", "echomate", "demopilot", "Client Management System", "End-to-End DevOps Automation", "AI Job Recommender", "Course Recommendation System", "Snake Game"];
+projects.sort((a, b) => priority.indexOf(a.id) - priority.indexOf(b.id));
 export default projects;

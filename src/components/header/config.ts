@@ -4,32 +4,32 @@ const links: Link[] = [
   {
     title: 'Home',
     href: '/',
-    thumbnail: '/assets/nav-link-previews/landing.png'
+    thumbnail: '/assets/me.jpg'
   },
   {
     title: 'About',
-    href: '/#about',
-    thumbnail: '/assets/nav-link-previews/about.png'
+    href: '/about',
+    thumbnail: '/assets/me.jpg'
   },
   {
     title: 'Skills',
     href: '/#skills',
-    thumbnail: '/assets/nav-link-previews/skills.png'
+    thumbnail: '/assets/projects-screenshots/DevOps/architecture.png'
   },
   {
     title: 'Projects',
     href: '/#projects',
-    thumbnail: '/assets/nav-link-previews/projects.png'
+    thumbnail: '/assets/projects-screenshots/meDDI/landing.png'
   },
   {
     title: 'Publications',
     href: '/#publications',
-    thumbnail: '/assets/nav-link-previews/projects.png'
+    thumbnail: '/assets/projects-screenshots/meDDI/landing.png'
   },
   // {
   //   title: 'Skills',
   //   href: '/skills',
-  //   thumbnail: '/assets/nav-link-previews/skills.png'
+  //   thumbnail: '/assets/projects-screenshots/DevOps/architecture.png'
   // },
   // {
   //   title: 'Testimonials',
@@ -37,14 +37,14 @@ const links: Link[] = [
   //   thumbnail: '/assets/nav-link-previews/testimonials.png'
   // },
   {
-    title: 'Blogs',
-    href: '/blogs',
-    thumbnail: '/assets/nav-link-previews/blog.png',
+    title: 'Experience',
+    href: '/#experience',
+    thumbnail: '/assets/me.jpg',
   },
   {
     title: 'Contact',
     href: '/#contact',
-    thumbnail: '/assets/nav-link-previews/contact.png'
+    thumbnail: '/assets/me.jpg'
   }
 ];
 

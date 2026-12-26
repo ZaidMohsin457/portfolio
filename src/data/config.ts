@@ -1,32 +1,17 @@
 const config = {
-  title: "Muhammad Zaid Mohsin | Full-Stack Developer",
+  title: "Muhammad Zaid Mohsin | Software Engineer & AI Engineer",
   description: {
-    long: "Explore the portfolio of Muhammad Zaid Mohsin, a full-stack developer and creative technologist specializing in interactive web experiences, 3D animations, and innovative projects. Discover my latest work, including Coding Ducks, The Booking Desk, Ghostchat, and more. Let's build something amazing together!",
-    short:
-      "Discover the portfolio of Muhammad Zaid Mohsin, a full-stack developer creating interactive web experiences and innovative projects.",
+    long: "Muhammad Zaid Mohsin is a software engineer at 99 Technologies and CTO & co-founder of Anthrove. Explore his production SaaS work, healthcare AI product Meddixa, full-stack projects and research.",
+    short: "Software engineer building production SaaS with TypeScript, React and NestJS, and AI systems with Python, FastAPI and LangChain.",
   },
   keywords: [
-    "Muhammad Zaid Mohsin",
-    "portfolio",
-    "full-stack developer",
-    "creative technologist",
-    "web development",
-    "3D animations",
-    "interactive websites",
-    "Coding Ducks",
-    "The Booking Desk",
-    "Ghostchat",
-    "web design",
-    "GSAP",
-    "React",
-    "Next.js",
-    "Spline",
-    "Framer Motion",
+    "Muhammad Zaid Mohsin", "software engineer", "full-stack developer", "AI engineer",
+    "99 Technologies", "ShipNest", "Anthrove", "Meddixa", "TypeScript", "React",
+    "NestJS", "Python", "FastAPI", "PostgreSQL", "LangChain", "RAG", "Docker", "AWS",
   ],
   author: "Muhammad Zaid Mohsin",
   email: "zaidmohsin45@gmail.com",
-  site: "https://portfolio-zaid457.vercel.app/",
-
+  site: "https://portfolio-zaid457.vercel.app",
   get ogImg() {
     return this.site + "/assets/seo/og-image.png";
   },

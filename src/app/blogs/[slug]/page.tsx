@@ -1,4 +1,5 @@
 import React from "react";
+import { notFound } from "next/navigation";
 import { getBlogPost, getBlogPosts } from "@/lib/mdx";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import ScrollProgress from "@/components/ui/scroll-progress";
@@ -15,6 +16,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: { slug: string } }) {
+  if (!getBlogPosts().some((post) => post.slug === params.slug)) notFound();
   const post = getBlogPost(params.slug);
   return {
     title: `${post.metadata.title} | Portfolio`,
@@ -60,6 +62,7 @@ const components = {
 };
 
 export default function BlogPost({ params }: { params: { slug: string } }) {
+  if (!getBlogPosts().some((post) => post.slug === params.slug)) notFound();
   const post = getBlogPost(params.slug);
 
   return (

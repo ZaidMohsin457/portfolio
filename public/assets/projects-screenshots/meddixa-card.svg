@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b393e"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs>
+<rect width="800" height="534" fill="url(#bg)"/>
+<circle cx="670" cy="65" r="170" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="2"/>
+<circle cx="670" cy="65" r="120" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/>
+<path d="M500 45H750M500 100H750M500 155H750M500 210H750M555 15V258M610 15V258M665 15V258M720 15V258" stroke="#ffffff" stroke-opacity=".09"/>
+<rect x="50" y="46" width="260" height="40" rx="20" fill="#fff" fill-opacity=".13"/>
+<text x="72" y="73" fill="white" font-family="Arial,sans-serif" font-size="18" letter-spacing="2">HEALTHCARE AI</text>
+<text x="50" y="230" fill="white" font-family="Arial,sans-serif" font-size="86" font-weight="700">Meddixa</text>
+<text x="54" y="282" fill="#e2e8f0" font-family="Arial,sans-serif" font-size="28">Prescription intelligence</text>
+</svg>

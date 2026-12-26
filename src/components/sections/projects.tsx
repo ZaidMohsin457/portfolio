@@ -7,6 +7,7 @@ import {
   ModalContent,
   ModalFooter,
   ModalTrigger,
+  useModal,
 } from "../ui/animated-modal";
 import { FloatingDock } from "../ui/floating-dock";
 import Link from "next/link";
@@ -24,7 +25,7 @@ const ProjectsSection = () => {
       <SectionHeader id='projects' title="Projects" className="px-0" />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
         {projects.map((project, index) => (
-          <Modall key={project.src} project={project} />
+          <Modall key={project.id} project={project} />
         ))}
       </div>
     </SectionWrapper>
@@ -49,6 +50,7 @@ const Modall = ({ project }: { project: Project }) => {
               alt={project.title}
               width={400}
               height={267}
+              unoptimized={project.src.endsWith(".svg")}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             />
             <div className="absolute w-full h-1/2 bottom-0 left-0 bg-gradient-to-t from-black via-black/85 to-transparent pointer-events-none">
@@ -68,14 +70,10 @@ const Modall = ({ project }: { project: Project }) => {
             </ModalContent>
           </SmoothScroll>
           <ModalFooter className="gap-2 sm:gap-4 flex-col sm:flex-row">
-            <button className="px-4 py-2 bg-gray-200 text-black dark:bg-black dark:border-black dark:text-white border border-gray-300 rounded-md text-sm w-full sm:w-28">
-              Cancel
-            </button>
-            <Link href={project.live} target="_blank" className="w-full sm:w-auto">
-              <button className="bg-black text-white dark:bg-white dark:text-black text-sm px-4 py-2 rounded-md border border-black w-full sm:w-28">
-                Visit
-              </button>
-            </Link>
+            <CloseProject />
+            {(project.live || project.github) && <Link href={project.live || project.github || "/"} target="_blank" rel="noreferrer" className="bg-black text-white dark:bg-white dark:text-black text-center text-sm px-4 py-2 rounded-md border border-black w-full sm:w-auto">
+              {project.live ? "Visit website" : "View GitHub"}
+            </Link>}
           </ModalFooter>
         </ModalBody>
       </Modal>
@@ -83,6 +81,10 @@ const Modall = ({ project }: { project: Project }) => {
   );
 };
 
+const CloseProject = () => {
+  const { setOpen } = useModal();
+  return <button type="button" onClick={() => setOpen(false)} className="px-4 py-2 bg-gray-200 text-black dark:bg-black dark:text-white border border-gray-300 rounded-md text-sm w-full sm:w-28">Close</button>;
+};
 export default ProjectsSection;
 
 const ProjectContents = ({ project }: { project: Project }) => {

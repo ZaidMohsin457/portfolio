@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 const ExperienceSection = () => {
   return (
     <SectionWrapper
-      className="flex flex-col items-center justify-center min-h-screen sm:min-h-[120vh] py-12 sm:py-20 z-10"
+      id="experience" className="flex flex-col items-center justify-center min-h-screen sm:min-h-[120vh] py-12 sm:py-20 z-10"
     >
       <div className="w-full max-w-4xl px-4 sm:px-6 md:px-8 mx-auto">
         <SectionHeader
@@ -70,7 +70,7 @@ const ExperienceCard = ({
               </div>
             </div>
             <Badge variant="secondary" className="w-fit font-mono text-xs font-normal shrink-0">
-              {experience.startDate} - {experience.endDate}
+              {experience.startDate}{experience.endDate ? ` – ${experience.endDate}` : ""}
             </Badge>
           </div>
         </CardHeader>
@@ -90,11 +90,11 @@ const ExperienceCard = ({
                   variant="outline"
                   className="gap-1.5 sm:gap-2 text-xs font-normal bg-secondary/30 hover:bg-secondary/50 transition-colors border-transparent"
                 >
-                  <img
+                  {skill.icon && <img
                     src={skill.icon}
                     alt={skill.label}
                     className="w-3 h-3 sm:w-3.5 sm:h-3.5 object-contain opacity-80"
-                  />
+                  />}
                   {skill.label}
                 </Badge>
               );

@@ -16,7 +16,7 @@ import { config } from "@/data/config";
 
 import SectionWrapper from "../ui/section-wrapper";
 
-const HeroSection = () => {
+const HeroSection = ({ interactive = false }: { interactive?: boolean }) => {
   const { isLoading } = usePreloader();
 
   return (
@@ -75,24 +75,21 @@ const HeroSection = () => {
                       "cursor-default font-display bg-clip-text max-w-[280px] sm:max-w-none"
                     )}
                   >
-                    <span className="hidden sm:inline">A Full Stack Web/Mobile App Developer | AI/ML Researcher</span>
-                    <span className="sm:hidden">Full Stack Developer<br />AI/ML Researcher</span>
+                    <span className="hidden sm:inline">Software Engineer | Applied AI & Full-Stack SaaS</span>
+                    <span className="sm:hidden">Software Engineer<br />Applied AI & Full-Stack SaaS</span>
                   </p>
                 </BlurIn>
               </div>
 
               <div className="mt-6 md:mt-8 flex flex-col gap-3 w-full sm:w-fit">
                 <Link
-                  href={
-                    "https://drive.google.com/file/d/1F1PFGPzgVzUNTEccoK-ZwgLf_mVSpH1f/view?usp=drive_link"
-                  }
-                  target="_blank"
+                  href="/about"
                   className="flex-1"
                 >
                   <BoxReveal delay={2} width="100%">
                     <Button className="flex items-center justify-center gap-2 w-full">
                       <File size={20} className="w-4 h-4 sm:w-5 sm:h-5" />
-                      <span>Resume</span>
+                      <span>Experience &amp; résumé</span>
                     </Button>
                   </BoxReveal>
                 </Link>
@@ -110,7 +107,7 @@ const HeroSection = () => {
                       </Link>
                     </TooltipTrigger>
                     <TooltipContent side="bottom">
-                      <p>pls 🥹 🙏</p>
+                      <p>Let’s discuss your project</p>
                     </TooltipContent>
                   </Tooltip>
 
@@ -141,7 +138,18 @@ const HeroSection = () => {
         </div>
 
         {/* Empty column for 3D keyboard space on desktop */}
-        <div className="hidden md:block col-span-1"></div>
+        {interactive ? <div className="hidden md:block col-span-1" /> : (
+          <aside className="relative z-10 self-center px-6 sm:px-12 pb-16 md:pb-0">
+            <div className="rounded-2xl border bg-card p-6 sm:p-8 shadow-lg">
+              <p className="text-sm text-muted-foreground mb-4">Currently building</p>
+              <h2 className="text-xl font-semibold">Production SaaS at 99 Technologies</h2>
+              <p className="text-sm text-muted-foreground mt-2">React, NestJS, TypeScript &amp; PostgreSQL</p>
+              <hr className="my-5 border-border" />
+              <h2 className="text-xl font-semibold">Meddixa · Anthrove</h2>
+              <p className="text-sm text-muted-foreground mt-2">Applied AI for prescription safety · NIC Islamabad Cohort 5</p>
+            </div>
+          </aside>
+        )}
       </div>
 
       <div className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2">

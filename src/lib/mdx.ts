@@ -35,7 +35,7 @@ function getMDXData(dir: string) {
 }
 
 export function getBlogPosts() {
-  return getMDXData(path.join(process.cwd(), "src/content/blogs"));
+  return getMDXData(path.join(process.cwd(), "src/content/blogs")).filter((post) => post.metadata.author === "Muhammad Zaid Mohsin");
 }
 
 export function getBlogPost(slug: string) {

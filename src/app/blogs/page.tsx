@@ -30,6 +30,7 @@ export default function BlogPage() {
         </p>
       </RevealAnimation>
 
+      {posts.length === 0 && <p className="text-center text-muted-foreground">No posts published yet. Explore my <Link href="/#publications" className="underline">research publications</Link>.</p>}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {posts.map((post, index) => (
           <RevealAnimation key={post.slug} delay={index * 0.1}>

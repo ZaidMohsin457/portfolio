@@ -15,7 +15,7 @@ import { useSounds } from "./realtime/hooks/use-sounds";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const AnimatedBackground = () => {
+const AnimatedBackground = ({ onFailure }: { onFailure: () => void }) => {
   const { isLoading, bypassLoading } = usePreloader();
   const { theme } = useTheme();
   const isMobile = useMediaQuery("(max-width: 767px)");
@@ -473,6 +473,7 @@ const AnimatedBackground = () => {
           setIsSplineLoaded(true);
           bypassLoading();
         }}
+        onError={onFailure}
         scene="/assets/skills-keyboard.spline"
       />
     </Suspense>
